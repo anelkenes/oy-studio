@@ -1,0 +1,7 @@
+cases-raw/
+shots/
+*.py
+*.sh
+*.log
+index.prev*.html
+.DS_Store
