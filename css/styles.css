@@ -898,3 +898,73 @@ h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -.01em; }
   .lumis__meta .case__name { font-size: 1.625rem; }
   .lumis__links { justify-content: flex-start; max-width: none; }
 }
+
+/* Цены: строка о фиксированной цене под карточками, меньше отступ сверху */
+.prices { padding-top: 56px; }
+@media (min-width: 760px) { .prices { padding-top: 80px; } }
+.prices__fixed {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin-top: 18px; padding: 0;
+  border: 0; border-radius: 0; background: none;
+  color: var(--muted); font-size: .9375rem; font-weight: 400;
+}
+.prices__fixed svg { width: 18px; height: 18px; margin-top: 2px; color: var(--blue); }
+.support { margin-top: 16px; }
+
+/* Как работаем: ровные заголовки шагов + линия после шага 3 с ракетой */
+.step { display: flex; flex-direction: column; align-items: flex-start; }
+.step__dot { margin-bottom: 20px; }
+.step__title { padding-top: 0; }
+.steps { padding-bottom: 76px; }
+.steps__track { bottom: 40px; overflow: visible; }
+.steps__rocket {
+  position: absolute; left: 0; bottom: 0; width: 44px; height: 44px;
+  display: grid; place-items: center; color: var(--blue);
+}
+.rocket__icon { width: 34px; height: 34px; transform: rotate(180deg); opacity: 0; }
+.rocket__trail {
+  position: absolute; left: 50%; bottom: 100%; width: 2px; height: 26px; margin-left: -1px;
+  border-radius: 2px; background: linear-gradient(to top, rgba(13, 91, 203, .55), rgba(13, 91, 203, 0));
+  transform-origin: bottom; transform: scaleY(0); opacity: 0;
+}
+.steps.is-run .step .step__dot { transition-delay: 0s; }
+.steps.is-run .step:nth-of-type(2) .step__dot { transition-delay: .75s; }
+.steps.is-run .step:nth-of-type(3) .step__dot { transition-delay: 1.5s; }
+@media (max-width: 759px) {
+  .step { display: grid; grid-template-columns: 44px 1fr; column-gap: 18px; align-items: start; }
+  .step__dot { grid-row: span 2; margin-bottom: 0; }
+  .step__title { padding-top: 8px; }
+}
+@media (min-width: 760px) {
+  .steps { padding-bottom: 0; padding-right: 84px; }
+  .steps__track { right: 40px; bottom: auto; }
+  .steps__rocket { left: auto; right: 0; bottom: auto; top: 0; }
+  .rocket__icon { transform: rotate(90deg); }
+  .rocket__trail {
+    left: auto; right: 100%; bottom: auto; top: 50%; width: 30px; height: 2px; margin: -1px 0 0 0;
+    background: linear-gradient(to left, rgba(13, 91, 203, .55), rgba(13, 91, 203, 0));
+    transform-origin: right; transform: scaleX(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .steps__fill { transition: transform 2.1s cubic-bezier(.45, 0, .25, 1); }
+  .js .steps.is-run .rocket__icon { animation: rocketIn .5s var(--ease) 1.95s forwards, rocketFly 1s cubic-bezier(.3, .7, .3, 1) 2.2s forwards, rocketHover 3.6s ease-in-out 3.3s infinite; }
+  .js .steps.is-run .rocket__trail { animation: trailV 1s ease-out 2.2s forwards; }
+  @media (min-width: 760px) {
+    .js .steps.is-run .rocket__trail { animation-name: trailH; }
+  }
+}
+@keyframes rocketIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rocketFly {
+  0% { opacity: 1; translate: 0 0; }
+  35% { translate: 0 -12px; }
+  100% { opacity: 1; translate: 0 0; }
+}
+@keyframes rocketHover { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@keyframes trailV { 0% { opacity: 0; transform: scaleY(0); } 30% { opacity: 1; transform: scaleY(1); } 100% { opacity: 0; transform: scaleY(.4); } }
+@keyframes trailH { 0% { opacity: 0; transform: scaleX(0); } 30% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(.4); } }
+@media (prefers-reduced-motion: reduce) {
+  .rocket__icon { opacity: 1; }
+  .steps__fill { transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 760px) { .steps__fill { transform: scaleX(1); } }

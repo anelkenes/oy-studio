@@ -124,31 +124,25 @@
     upd();
   }
 
-  /* Линия прогресса в «Как работаем» */
+  /* Линия прогресса в «Как работаем»: при появлении линия идёт 1→2→3 и дальше к ракете */
   var steps = $('#steps');
   if (steps) {
-    var stepItems = $$('.step', steps), ticking = false;
-    var update = function () {
-      ticking = false;
-      var r = steps.getBoundingClientRect();
-      var anchor = window.innerHeight * 0.65;
-      var p = Math.max(0, Math.min(1, (anchor - r.top) / r.height));
-      if (reduce) p = r.top < window.innerHeight * 0.9 ? 1 : 0;
-      steps.style.setProperty('--p', p.toFixed(3));
-      stepItems.forEach(function (it) {
-        var ir = it.getBoundingClientRect();
-        var horizontal = window.innerWidth >= 760;
-        var pos = horizontal ? ir.left + 22 : ir.top + 22;
-        it.classList.toggle('is-active', reduce ? p === 1 : (horizontal ? r.left + p * r.width >= pos - 1 : anchor >= pos - 1));
-      });
+    var stepItems = $$('.step', steps);
+    var runSteps = function () {
+      steps.classList.add('is-run');
+      steps.style.setProperty('--p', '1');
+      stepItems.forEach(function (it) { it.classList.add('is-active'); });
     };
-    var setTail = function () { var last = stepItems[stepItems.length - 1]; steps.style.setProperty('--tail', (last.offsetHeight - 22) + 'px'); };
-    var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-    window.addEventListener('scroll', req, { passive: true });
-    window.addEventListener('resize', function () { setTail(); req(); });
-    window.addEventListener('load', function () { setTail(); req(); });
-    setTail();
-    update();
+    if (reduce || !('IntersectionObserver' in window)) {
+      runSteps();
+    } else {
+      steps.style.setProperty('--p', '0');
+      stepItems[0].classList.add('is-active');
+      var sio = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { runSteps(); sio.disconnect(); }
+      }, { threshold: 0.35 });
+      sio.observe(steps);
+    }
   }
 
   /* Хиро: демо записи через бота + карточка «Новая заявка» */
