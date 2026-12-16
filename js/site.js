@@ -67,61 +67,49 @@
     lpar();
   }
 
-  /* Другие проекты: лента со стрелками, счётчиком, клавиатурой и перетаскиванием */
+  /* Другие проекты: фильтры-чипы, первая карточка широкая, анимация при смене */
   var pr = $('#projects');
   if (pr) {
-    var track = $('#prTrack'), cards = $$('.pcard', track);
-    var prev = $('#prPrev'), next = $('#prNext'), curEl = $('#prCur'), bar = $('#prBar');
-    var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
-    var step = function () { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth; };
-    var maxScroll = function () { return track.scrollWidth - track.clientWidth; };
-    var upd = function () {
-      var max = maxScroll(), x = track.scrollLeft;
-      var per = Math.max(1, Math.round(track.clientWidth / step()));
-      var last = Math.max(0, cards.length - per);
-      var i = max - x < 2 ? last : Math.min(last, Math.round(x / step()));
-      curEl.textContent = pad2(i + 1);
-      prev.disabled = x <= 1;
-      next.disabled = x >= max - 1;
-      var vis = Math.min(1, track.clientWidth / track.scrollWidth);
-      var prog = max > 0 ? x / max : 1;
-      bar.style.setProperty('--bp', (vis + (1 - vis) * prog).toFixed(3));
+    var grid = $('#fgrid'), fcards = $$('.fcard', grid), chips = $$('.fchip', pr);
+    var applyFilter = function (f, animate) {
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-filter') === f ? 'true' : 'false'); });
+      var first = true, i = 0;
+      fcards.forEach(function (card) {
+        var show = f === 'all' || card.getAttribute('data-cat') === f;
+        card.hidden = !show;
+        card.classList.toggle('is-wide', show && first);
+        if (show) {
+          first = false;
+          if (animate && !reduce) {
+            card.style.setProperty('--d', (Math.min(i, 6) * 55) + 'ms');
+            card.classList.remove('is-in'); void card.offsetWidth; card.classList.add('is-in');
+          }
+          i++;
+        }
+      });
     };
-    var by = function (dir) { track.scrollBy({ left: dir * step(), behavior: reduce ? 'auto' : 'smooth' }); };
-    prev.addEventListener('click', function () { by(-1); });
-    next.addEventListener('click', function () { by(1); });
-    track.addEventListener('scroll', function () { requestAnimationFrame(upd); }, { passive: true });
-    window.addEventListener('resize', upd);
-    pr.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); by(1); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); by(-1); }
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        if (c.getAttribute('aria-pressed') === 'true') return;
+        applyFilter(c.getAttribute('data-filter'), true);
+        if (c.scrollIntoView) c.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+      });
     });
-    /* мышью можно тянуть; тач и трекпад листают нативно */
-    var dx0 = null, sx = 0, dragged = false;
-    track.addEventListener('pointerdown', function (e) {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      dx0 = e.clientX; sx = track.scrollLeft; dragged = false;
-    });
-    track.addEventListener('pointermove', function (e) {
-      if (dx0 === null) return;
-      var d = e.clientX - dx0;
-      if (!dragged && Math.abs(d) > 6) { dragged = true; track.classList.add('is-drag'); track.setPointerCapture(e.pointerId); }
-      if (dragged) track.scrollLeft = sx - d;
-    });
-    var dend = function () {
-      if (dx0 === null) return;
-      dx0 = null;
-      if (dragged) {
-        track.classList.remove('is-drag');
-        var st = step(), target = Math.round(track.scrollLeft / st) * st;
-        track.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
-      }
+    applyFilter('all', false);
+  }
+
+  /* Мобильное меню в шапке */
+  var menuBtn = $('#hdrMenu'), hdrNav = $('#hdrNav'), hdrEl = $('.hdr');
+  if (menuBtn && hdrNav) {
+    var setMenu = function (open) {
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      hdrEl.classList.toggle('is-open', open);
     };
-    track.addEventListener('pointerup', dend);
-    track.addEventListener('pointercancel', dend);
-    track.addEventListener('click', function (e) { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
-    track.addEventListener('dragstart', function (e) { e.preventDefault(); });
-    upd();
+    menuBtn.addEventListener('click', function () { setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
+    hdrNav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('click', function (e) { if (!hdrEl.contains(e.target)) setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hdrEl.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); } });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 760) setMenu(false); });
   }
 
   /* Линия прогресса в «Как работаем»: при появлении линия идёт 1→2→3 и дальше к ракете */
