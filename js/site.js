@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var WA_NUMBER = '77017672256';
+  var WA_NUMBER = '77016572256';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
