@@ -55,8 +55,8 @@
       var r = lstage.getBoundingClientRect();
       var p = (window.innerHeight / 2 - (r.top + r.height / 2)) / (window.innerHeight / 2 + r.height / 2);
       p = Math.max(-1, Math.min(1, p));
-      lphones[0].style.setProperty('--py', (p * 26).toFixed(1) + 'px');
-      lphones[1].style.setProperty('--py', (p * 46).toFixed(1) + 'px');
+      lphones[0].style.setProperty('--py', (p * 14).toFixed(1) + 'px');
+      lphones[1].style.setProperty('--py', (p * 22).toFixed(1) + 'px');
     };
     var lreq = function () { if (!ltick) { ltick = true; requestAnimationFrame(lpar); } };
     window.addEventListener('scroll', lreq, { passive: true });

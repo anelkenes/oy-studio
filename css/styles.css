@@ -848,3 +848,53 @@ h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -.01em; }
 @media (max-width: 359px) {
   .crm { left: 0; top: 100px; }
 }
+
+/* Lumis fix: экраны телефонов без обрезки, рамка поворачивается целиком, текст под визуалом до 1100px */
+.lumis__stage { overflow: hidden; aspect-ratio: 16 / 11.6; }
+.lumis__site { left: 4%; top: 6%; width: 66%; border-radius: 12px; }
+.lumis__phone {
+  border: 0; padding: 3px; background: var(--ink);
+  width: 25%; aspect-ratio: auto; border-radius: 22px;
+  transition: translate .25s var(--ease), transform .55s var(--ease);
+}
+.lumis__phone--crm { right: 28.5%; bottom: 5%; transform: rotate(-3deg); }
+.lumis__phone--app { right: 3.5%; bottom: 8%; transform: rotate(2.5deg); }
+.lumis__tilt { height: auto; aspect-ratio: 390 / 844; border-radius: 19px; transform: none; overflow: hidden; }
+.lumis__tilt img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; border-radius: inherit; animation: none !important; translate: none !important; }
+@media (hover: hover) {
+  .lumis__stage:hover .lumis__tilt, .lumis__phone:hover .lumis__tilt { transform: none; }
+  .lumis__stage:hover .lumis__phone--crm { transform: rotate(-5deg) translate(-2px, -6px); }
+  .lumis__stage:hover .lumis__phone--app { transform: rotate(4.5deg) translate(2px, -8px); }
+  .lumis__phone--crm:hover { transform: rotate(-5deg) translate(-2px, -9px) !important; }
+  .lumis__phone--app:hover { transform: rotate(4.5deg) translate(2px, -11px) !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lumis__phone--crm { animation: lumisFloatA 5.2s ease-in-out infinite; }
+  .lumis__phone--app { animation: lumisFloatB 6.1s ease-in-out -2.4s infinite; }
+}
+@keyframes lumisFloatA { 0%, 100% { translate: 0 var(--py, 0px); } 50% { translate: 0 calc(var(--py, 0px) - 6px); } }
+@keyframes lumisFloatB { 0%, 100% { translate: 0 var(--py, 0px); } 50% { translate: 0 calc(var(--py, 0px) - 6px); } }
+@media (prefers-reduced-motion: reduce) { .lumis__phone { animation: none; } }
+
+@media (min-width: 480px) {
+  .lumis__phone { padding: 4px; border-radius: 28px; }
+  .lumis__tilt { border-radius: 24px; }
+}
+@media (min-width: 760px) {
+  .lumis { display: flex; flex-direction: column; align-items: stretch; gap: 22px; }
+  .lumis__stage { aspect-ratio: 16 / 8.6; }
+  .lumis__site { left: 4%; top: 8%; width: 64%; border-radius: 14px; }
+  .lumis__phone { width: 17.5%; }
+  .lumis__phone--crm { right: 22.5%; bottom: 5%; }
+  .lumis__phone--app { right: 3.5%; bottom: 8%; }
+  .lumis__meta { padding: 0 4px; gap: 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .lumis__head { flex-direction: column; gap: 12px; }
+  .lumis__meta .case__name { font-size: 1.75rem; }
+  .lumis__links { justify-content: flex-end; max-width: 420px; }
+}
+@media (min-width: 1100px) {
+  .lumis { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 36px; align-items: center; }
+  .lumis__meta { display: flex; flex-direction: column; align-items: flex-start; padding: 0; gap: 18px; }
+  .lumis__meta .case__name { font-size: 1.625rem; }
+  .lumis__links { justify-content: flex-start; max-width: none; }
+}
