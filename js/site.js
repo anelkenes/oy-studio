@@ -77,7 +77,7 @@
       fcards.forEach(function (card) {
         var show = f === 'all' || card.getAttribute('data-cat') === f;
         card.hidden = !show;
-        card.classList.toggle('is-wide', show && first);
+        card.classList.toggle('is-wide', show && first && f !== 'all');
         if (show) {
           first = false;
           if (animate && !reduce) {
@@ -92,10 +92,40 @@
       c.addEventListener('click', function () {
         if (c.getAttribute('aria-pressed') === 'true') return;
         applyFilter(c.getAttribute('data-filter'), true);
+        if (c.getAttribute('data-filter') === 'all') grid.scrollTo({ left: 0, behavior: 'auto' });
+        updRow();
         if (c.scrollIntoView) c.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
       });
     });
+    /* «Все проекты»: одна горизонтальная лента со стрелками и свайпом */
+    grid.classList.add('is-row');
+    var prev = $('#fPrev'), next = $('#fNext'), rowNav = $('#fallow');
+    var updRow = function () {
+      var isRow = chips[0].getAttribute('aria-pressed') === 'true';
+      grid.classList.toggle('is-row', isRow);
+      rowNav.hidden = !isRow;
+      if (!isRow) return;
+      var max = grid.scrollWidth - grid.clientWidth;
+      prev.disabled = grid.scrollLeft <= 2;
+      next.disabled = grid.scrollLeft >= max - 2;
+    };
+    var stepRow = function (dir) {
+      var card = $('.fcard', grid);
+      var w = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(grid).columnGap || 20) : 320;
+      var n = Math.max(1, Math.floor(grid.clientWidth / w));
+      grid.scrollBy({ left: dir * w * n, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    prev.addEventListener('click', function () { stepRow(-1); });
+    next.addEventListener('click', function () { stepRow(1); });
+    grid.addEventListener('scroll', function () { window.requestAnimationFrame(updRow); }, { passive: true });
+    window.addEventListener('resize', updRow);
+    grid.addEventListener('keydown', function (e) {
+      if (!grid.classList.contains('is-row')) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); stepRow(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stepRow(-1); }
+    });
     applyFilter('all', false);
+    updRow();
   }
 
   /* Мобильное меню в шапке */

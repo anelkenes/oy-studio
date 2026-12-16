@@ -116,6 +116,10 @@
     <div class="proj reveal" id="projects">
       <div class="proj__head">
         <h3 class="cases__label" id="projTitle">Другие проекты</h3>
+        <div class="proj__nav fallow" id="fallow">
+          <button class="proj__arrow" type="button" id="fPrev" aria-label="Предыдущие проекты" aria-controls="fgrid"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+          <button class="proj__arrow" type="button" id="fNext" aria-label="Следующие проекты" aria-controls="fgrid"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+        </div>
       </div>
       <div class="fchips" role="group" aria-labelledby="projTitle">
         <button class="fchip" type="button" data-filter="all" aria-pressed="true">Все проекты</button>
@@ -123,7 +127,7 @@
         <button class="fchip" type="button" data-filter="multi" aria-pressed="false">Многостраничные</button>
         <button class="fchip" type="button" data-filter="expert" aria-pressed="false">Для экспертов</button>
       </div>
-      <ul class="fgrid" id="fgrid">
+      <ul class="fgrid" id="fgrid" tabindex="0" aria-label="Все проекты">
         <li class="fcard" data-cat="one">
           <a class="fcard__link" href="https://taudent.vercel.app/" target="_blank" rel="noopener">
             <span class="fcard__body">
@@ -290,7 +294,7 @@
         <li class="sep"><span class="sep__name">Второй канал (TG + WhatsApp)</span><span class="sep__price">+30&nbsp;000&nbsp;₸</span></li>
       </ul>
     </div>
-    <p class="support reveal"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.2 5.1L4 16.9a2 2 0 1 0 2.8 2.8l5.5-5.5a4 4 0 0 0 5.1-5.2l-2.4 2.4-2.1-.5-.5-2.1z"/></svg><span class="support__name">Поддержка после запуска</span><span class="support__sep" aria-hidden="true">·</span><span class="support__price">40&nbsp;000&nbsp;₸/мес</span></p>
+    <p class="support reveal"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.2 5.1L4 16.9a2 2 0 1 0 2.8 2.8l5.5-5.5a4 4 0 0 0 5.1-5.2l-2.4 2.4-2.1-.5-.5-2.1z"/></svg><span class="support__name">Поддержка после запуска</span><span class="support__price">40&nbsp;000&nbsp;₸/мес</span></p>
   </div>
 </section>
 
