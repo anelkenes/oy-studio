@@ -18,7 +18,7 @@
   /* Появление при скролле */
   var rev = $$('.reveal');
   if ('IntersectionObserver' in window) {
-    $$('.cases__list, .why__list, .packs, .steps').forEach(function (g) {
+    $$('.cases__list, .why__list, .value__grid, .packs, .steps').forEach(function (g) {
       $$('.reveal', g).forEach(function (el, i) { el.style.setProperty('--d', (i % 3) * 0.08 + 's'); });
     });
     var io = new IntersectionObserver(function (es) {
