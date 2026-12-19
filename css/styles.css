@@ -1285,3 +1285,15 @@ html { scroll-padding-top: 96px; }
 
 /* Цены пакетов с «от»: без переноса */
 .pack__price { white-space: nowrap; }
+
+/* ===== Финальные правки цен 19.12 ===== */
+.pack--rec { padding-top: 24px; }
+@media (min-width: 760px) { .pack--rec { padding-top: 30px; } }
+.pack__badge {
+  position: static; display: inline-block; vertical-align: middle;
+  margin: -3px 0 0 10px; padding: 3px 11px;
+  font-size: .8125rem; font-weight: 700; line-height: 1.35; letter-spacing: .01em;
+  transform: rotate(-4deg);
+}
+@media (min-width: 760px) { .pack__badge { margin-left: 12px; } }
+.extras { grid-template-columns: minmax(0, 1fr); }
