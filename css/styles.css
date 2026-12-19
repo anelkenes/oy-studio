@@ -102,13 +102,6 @@ h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -.01em; }
 .hero__sub { margin-top: 22px; max-width: 30em; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.5; color: var(--muted); text-wrap: pretty; }
 
 /* ---------- Зачем это бизнесу ---------- */
-.why { padding: 80px 0 0; }
-.why__list { margin-top: 32px; display: grid; gap: 28px; }
-.why__item { padding-top: 22px; border-top: 1px solid var(--line); }
-.why__icon { width: 36px; height: 36px; color: var(--blue); margin-bottom: 16px; transition: transform .35s var(--ease); }
-.why__title { font-size: 1.1875rem; }
-.why__text { margin-top: 6px; color: var(--muted); max-width: 34ch; text-wrap: pretty; }
-@media (hover: hover) { .why__item:hover .why__icon { transform: translateY(-3px); } }
 
 /* ---------- Кейсы ---------- */
 .cases { padding: 40px 0 24px; }
@@ -233,14 +226,6 @@ h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -.01em; }
 .pack__price { margin-top: 20px; font-size: 1.625rem; font-weight: 600; letter-spacing: -.02em; color: var(--blue); font-variant-numeric: tabular-nums; }
 @media (hover: hover) { .pack:not(.pack--rec):hover { border-color: var(--line-blue); } }
 
-.separate { margin-top: 44px; }
-.separate__title { font-size: 1.125rem; color: var(--ink); }
-.separate__list { margin-top: 12px; border-top: 1px solid var(--line); }
-.sep { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 2px; border-bottom: 1px solid var(--line); }
-.sep__name { font-size: 1rem; font-weight: 500; }
-.sep__note { color: var(--muted); font-weight: 400; }
-.sep__price { flex: none; display: flex; flex-direction: column; align-items: flex-end; font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.sep__combo { font-size: .875rem; font-weight: 500; color: var(--blue); }
 
 /* ---------- Как работаем ---------- */
 .process { padding: 88px 0 0; }
@@ -305,8 +290,6 @@ h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -.01em; }
   .hero { padding: 120px 0 140px; }
   .hero__title { max-width: 16ch; }
   .hero__cta { margin-top: 40px; }
-  .why { padding-top: 112px; }
-  .why__list { grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; }
   .cases { padding-top: 56px; }
   .chips { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; }
   .cases__rail { margin-top: 32px; }
@@ -334,22 +317,12 @@ h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -.01em; }
   .pack--rec { padding-top: 30px; }
   .pack__badge { left: 28px; }
   .pack__price { margin-top: auto; padding-top: 28px; font-size: 1.875rem; }
-  .separate { margin-top: 56px; display: grid; grid-template-columns: 220px 1fr; gap: 32px; }
-  .separate__list { margin-top: 0; }
-  .sep { padding: 16px 2px; }
-  .sep__name, .sep__price { font-size: 1.0625rem; }
 }
 
 /* 4 пакета */
 .pack__alt { margin-top: 6px; font-size: .9375rem; color: var(--muted); }
 @media (max-width: 759px) {
-  .packs {
-    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
-    scrollbar-width: none; margin-inline: calc(var(--gutter) * -1);
-    padding: 14px var(--gutter) 4px; scroll-padding-inline: var(--gutter);
-  }
-  .packs::-webkit-scrollbar { display: none; }
-  .pack { flex: 0 0 min(78vw, 300px); scroll-snap-align: start; min-height: 220px; }
+  .packs { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-top: 10px; }
   .pack__price { margin-top: auto; }
 }
 @media (min-width: 760px) and (max-width: 859px) {
@@ -364,16 +337,6 @@ h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -.01em; }
   .packs { grid-template-columns: repeat(4, 1fr); }
 }
 
-/* «Отдельно»: две равные цены без сайта / с сайтом */
-.sep__prices { flex: none; display: flex; gap: 20px; }
-.sep__opt { display: flex; flex-direction: column; align-items: flex-end; min-width: 96px; font-size: 1rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.sep__lbl { font-size: .8125rem; font-weight: 500; color: var(--muted); }
-@media (max-width: 479px) {
-  .sep--two { flex-direction: column; align-items: stretch; gap: 8px; }
-  .sep--two .sep__prices { justify-content: flex-start; gap: 28px; }
-  .sep--two .sep__opt { align-items: flex-start; }
-}
-@media (min-width: 860px) { .sep__opt { font-size: 1.0625rem; min-width: 120px; } }
 
 /* ================= Креативные детали: дудлы, стикеры, бегущая строка ================= */
 
@@ -786,16 +749,12 @@ h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -.01em; }
 }
 
 /* Цветовой ритм секций */
-.why, .process { background: var(--tint); }
-.why { padding-bottom: 72px; margin-top: 24px; }
 .process { padding-bottom: 80px; margin-top: 24px; }
 .prices { padding-bottom: 72px; }
 @media (min-width: 760px) {
-  .why { padding-bottom: 104px; margin-top: 32px; }
   .process { padding-bottom: 112px; margin-top: 32px; }
   .prices { padding-bottom: 104px; }
 }
-.why__item { border-top-color: rgba(13, 91, 203, .18); }
 
 /* Финальный CTA — сплошной фирменный синий */
 .contacts { background: var(--blue); color: var(--white); }
@@ -1309,6 +1268,20 @@ html { scroll-padding-top: 96px; }
   .value__card { padding: 32px 32px 34px; border-radius: 24px; }
   .value__text { max-width: 52ch; }
 }
-/* ритм фонов: why (голубой) → value (белый) → prices (голубой) → process (белый) → contacts (синий) */
 .prices { background: var(--tint); }
 .process { background: var(--white); }
+
+
+/* ===== Правки 19.12: без «Зачем это бизнесу» и «Отдельно» ===== */
+.value { background: var(--tint); }
+.prices { background: var(--white); }
+.process { background: var(--tint); margin-top: 0; }
+.extras { display: grid; gap: 10px; margin-top: 18px; }
+.extras .support { margin-top: 0; }
+@media (min-width: 760px) {
+  .extras { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+  .extras .support { width: 100%; margin-left: 0; }
+}
+
+/* Цены пакетов с «от»: без переноса */
+.pack__price { white-space: nowrap; }
