@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ЖК Көктем Парк — семейный квартал у предгорья</title>
+  <meta name="description" content="Демо-лендинг ЖК Көктем Парк: семейные квартиры комфорт-класса от 28,4 млн ₸, 3D-планировка и рассрочка.">
+  <meta name="theme-color" content="#E7EFE4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../vendor/three/three.module.js",
+      "three/addons/": "../vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="bar">
+    <a class="logo" href="#top">Көктем <i>парк</i></a>
+    <a class="bar__tel" href="tel:+77000001002">+7 700 000 10 02</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero__text">
+        <p class="tag">Наурызбайский район · предгорье</p>
+        <h1>Семейный квартал, где утро начинается с гор, а не с пробок.</h1>
+        <p>Комфорт-класс с двором без машин, школой в 6 минутах и 3D-планировкой, которую можно крутить как кукольный дом.</p>
+        <p class="hero__price">2-комнатные от <b>28,4 млн ₸</b></p>
+        <div class="hero__actions">
+          <a class="btn" href="#lead">Записаться на показ</a>
+          <a class="btn btn--line" data-wa href="https://wa.me/77000001002?text=%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%96%D0%9A%20%D0%9A%D0%BE%D0%BA%D1%82%D0%B5%D0%BC%20%D0%9F%D0%B0%D1%80%D0%BA">WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero__viz" id="stage">
+        <canvas id="view" aria-label="3D-планировка квартиры с разрезом"></canvas>
+        <div class="load" id="load">Открываем планировку…</div>
+        <div class="fallback" id="fallback" hidden>
+          <img src="fallback.svg" alt="Планировка квартиры Көктем Парк">
+        </div>
+        <div class="viz__tools">
+          <div class="rooms" id="rooms">
+            <button type="button" data-room="all" class="is-on">Вся квартира</button>
+            <button type="button" data-room="living">Гостиная</button>
+            <button type="button" data-room="kitchen">Кухня</button>
+            <button type="button" data-room="bed">Спальня</button>
+            <button type="button" data-room="kids">Детская</button>
+          </div>
+          <button class="night" type="button" id="nightBtn">Вечерний свет</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts">
+      <article><b>48–92 м²</b><span>линейка семейных лотов</span></article>
+      <article><b>2,9 м</b><span>потолки во всех корпусах</span></article>
+      <article><b>0 машин</b><span>во дворе, паркинг под землёй</span></article>
+      <article><b>2027</b><span>передача ключей, 2 очередь</span></article>
+    </section>
+
+    <section class="why">
+      <h2>Почему семьи выбирают Көктем</h2>
+      <div class="why__grid">
+        <article>
+          <h3>Планировка без сюрпризов</h3>
+          <p>В 3D видно реальные проходы, кухню-нишу и место под шкаф. Можно переключить комнату и понять, влезет ли детская кровать.</p>
+        </article>
+        <article>
+          <h3>Тихий район</h3>
+          <p>Дом стоит выше смога нижней части города. Рядом роща, садик и поликлиника — без ежедневной дороги в центр.</p>
+        </article>
+        <article>
+          <h3>Рассрочка 24 месяца</h3>
+          <p>30% сейчас, остальное равными платежами до ключей. Без банковской комиссии на демо-условиях застройщика.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="plans">
+      <h2>Цены на старте продаж</h2>
+      <div class="plans__row">
+        <article><p>1 комната</p><b>от 28,4 млн ₸</b><span>48 м² · кухня 12 м²</span></article>
+        <article class="is-hot"><p>2 комнаты</p><b>от 36,9 млн ₸</b><span>67 м² · два санузла</span></article>
+        <article><p>3 комнаты</p><b>от 47,2 млн ₸</b><span>92 м² · мастер-спальня</span></article>
+      </div>
+    </section>
+
+    <section class="pay" id="pay">
+      <div>
+        <h2>Рассрочка и ипотека</h2>
+        <p>Переключите режим и сравните платёж. Ставка ипотеки в калькуляторе — 16,5%.</p>
+      </div>
+      <form class="calc" id="calc">
+        <div class="calc__modes">
+          <button type="button" data-mode="install" class="is-on">Рассрочка</button>
+          <button type="button" data-mode="mortgage">Ипотека</button>
+        </div>
+        <label>Цена квартиры <input id="cost" type="range" min="28400000" max="52000000" step="100000" value="36900000"><output id="costOut"></output></label>
+        <label>Первый взнос <input id="down" type="range" min="20" max="60" step="5" value="30"><output id="downOut"></output></label>
+        <p class="calc__res">Платёж <strong id="payOut"></strong></p>
+      </form>
+    </section>
+
+    <section class="quotes">
+      <h2>Отзывы с показов · демо</h2>
+      <div class="quotes__grid">
+        <blockquote><p>«Крутили детскую в 3D и сразу поняли, куда встанет двухъярусная кровать. Ребёнок сам выбрал комнату.»</p><cite>Мадина и Ерлан · демо</cite></blockquote>
+        <blockquote><p>«Вечерний свет помог представить, как квартира выглядит после работы. Днём на рендерах всё одинаковое.»</p><cite>Аружан С. · демо</cite></blockquote>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2>Частые вопросы</h2>
+      <div data-faq-item><button type="button" aria-expanded="false">Можно ли с питомцем?</button><p>Да, во дворе отдельная зона выгула. В правилах дома — без ограничений по породе.</p></div>
+      <div data-faq-item><button type="button" aria-expanded="false">Какая отделка?</button><p>Предчистовая: стяжка, штукатурка, радиаторы. Чистовую можно взять пакетом от 38 000 ₸/м².</p></div>
+      <div data-faq-item><button type="button" aria-expanded="false">Есть ли кладовки?</button><p>На каждом этаже блок кладовых 2,4–4,1 м², от 1,1 млн ₸.</p></div>
+    </section>
+
+    <section class="lead" id="lead" data-lead>
+      <div>
+        <h2>Показ в шоуруме или онлайн</h2>
+        <p>Оставьте телефон — пришлём 3D-планировку выбранной комнаты и свободные лоты.</p>
+      </div>
+      <form id="leadForm">
+        <input name="name" required placeholder="Имя" autocomplete="name">
+        <input name="phone" required placeholder="Телефон" inputmode="tel">
+        <button class="btn" type="submit">Жду звонка</button>
+        <a class="btn btn--line" data-wa href="https://wa.me/77000001002?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%20%D0%9A%D0%BE%D0%BA%D1%82%D0%B5%D0%BC%20%D0%9F%D0%B0%D1%80%D0%BA">Написать в WhatsApp</a>
+      </form>
+      <div class="ok" data-success hidden>
+        <h3>Заявка сохранена</h3>
+        <p>Демо-форма: данные не уходят на сервер. На рабочем сайте лид попал бы менеджеру.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>ЖК «Көктем Парк» · Алматы · +7 700 000 10 02</p>
+    <p class="demo">Демо-концепт студии OY. Вымышленный бренд, цены и отзывы.</p>
+  </footer>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
