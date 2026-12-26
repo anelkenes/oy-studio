@@ -11,6 +11,7 @@
 - js/site.js — анимации, фильтр кейсов, линия «Как работаем», ссылки WhatsApp
 - assets/ — превью кейсов (WebP) и favicon
 - fonts/ — шрифт Onest (woff2)
+- demos/ — демо-лендинги 3D-сайтов (zhk-1, zhk-2, auto-1, auto-2)
 
 ## WhatsApp
 
